@@ -11,7 +11,7 @@
 
 ## Включить GitHub Pages
 
-Settings → Pages → Source: **Deploy from a branch**, ветка `main`, папка `/ (root)`. Через минуту сайт появится по адресу `https://<логин>.github.io/usiki-bar/`.
+Settings → Pages → Source: **Deploy from a branch**, ветка `main`, папка `/ (root)`. Через минуту сайт появится по адресу https://cdv6mkd2n9-dotcom.github.io/usik.bar/.
 
 ## Включить бота (сервер)
 
@@ -20,7 +20,7 @@ Settings → Pages → Source: **Deploy from a branch**, ветка `main`, па
 3. На **dash.cloudflare.com**:
    - Storage & Databases → KV → Create: `usiki-bookings`.
    - Workers & Pages → Create → Worker. Вставьте код из `worker/worker.js` → Deploy.
-   - В воркере: Settings → Variables and Secrets: `BOT_TOKEN` (Secret), `CHAT_ID`, `SITE` = `https://<логин>.github.io`.
+   - В воркере: Settings → Variables and Secrets: `BOT_TOKEN` (Secret), `CHAT_ID`, `SITE` = `https://cdv6mkd2n9-dotcom.github.io`.
    - Settings → Bindings → KV namespace: имя `BOOKINGS`, namespace `usiki-bookings`.
 4. Скопируйте адрес воркера (вида `https://usiki.<имя>.workers.dev`) и впишите его в `index.html`: `const API="https://usiki.<имя>.workers.dev";`
 
