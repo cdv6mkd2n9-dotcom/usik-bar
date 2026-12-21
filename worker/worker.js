@@ -1,6 +1,6 @@
 // Сервер «Бара Усиков» для Cloudflare Workers.
 // Нужны: KV-привязка BOOKINGS, секреты BOT_TOKEN и CHAT_ID, переменная SITE (адрес сайта, для CORS).
-const OPEN = 10, CLOSE = 18, FIRST = "2026-12-26", LAST = "2027-01-08";
+const OPEN = 10, CLOSE = 18, FIRST = "2026-12-24", LAST = "2027-01-06";
 const clean = (v, n) => String(v ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 
 function nice(day) {

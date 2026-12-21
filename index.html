@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бар Усиков</title>
-<meta name="claude:search" content="Праздничный сайт домашнего бара Усиков на новогодние каникулы. Гости смотрят меню напитков (глинтвейн, London Fog, сливочное пиво, чаи, кофе с сиропами, по желанию с виски) и записываются через Telegram: выбирают день с 26 декабря по 8 января и время с 10:00 до 18:00 на 1, 2 или 3 часа. Тёмно-зелёная меловая доска с рукописными надписями и ёлочкой из веток, как запись в кофейню или бронирование столика.">
+<meta name="claude:search" content="Праздничный сайт домашнего бара Усиков на новогодние каникулы. Гости смотрят меню напитков (глинтвейн, London Fog, сливочное пиво, чаи, кофе с сиропами, по желанию с виски) и записываются через Telegram: выбирают день с 24 декабря по 6 января и время с 10:00 до 18:00 на 1, 2 или 3 часа. Тёмно-зелёная меловая доска с рукописными надписями и ёлочкой из веток, как запись в кофейню или бронирование столика.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Neucha&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ button{cursor:pointer}
   <div class="wrap">
     <div class="chalk">
       <h1>Бар Усиков</h1>
-      <div class="dates">26.12 — 08.01 · 10:00–18:00</div>
+      <div class="dates">24.12 — 06.01 · 10:00–18:00</div>
       <p>Домашний бар на новогодние каникулы. Глинтвейн, London Fog, сливочное пиво и наша ёлочка из веток. Выберите день и время — и приходите.</p>
       <a class="go" href="#book">Записаться →</a><a class="go" href="#menu">Меню</a>
     </div>
@@ -197,7 +197,7 @@ $("drinks").innerHTML=DR.map(d=>`<li class="drink"><b>${d[0]}</b><span>${d[1]}</
 $("dr").innerHTML=DR.map(d=>d[0]==="Кофе"?["Кофе чёрный","Латте","Латте с лавандовым сиропом","Латте с апельсиновым сиропом","Латте с мятным сиропом"].map(x=>`<option>${x}</option>`).join(""):`<option>${esc(d[0])}</option>`).join("")+"<option>Решу на месте</option>";
 
 const OPEN=10,CLOSE=18,WD=["вс","пн","вт","ср","чт","пт","сб"],MON=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
-const days=[];for(let i=0;i<14;i++){const d=new Date(2026,11,26+i);days.push({k:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,d})}
+const days=[];for(let i=0;i<14;i++){const d=new Date(2026,11,24+i);days.push({k:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,d})}
 const fmt=d=>`${d.getDate()} ${MON[d.getMonth()]}, ${WD[d.getDay()]}`;
 const t=new Date(),tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
 let day=(days.find(x=>x.k>=tk)||days[0]).k,dur=2,start=null,books=[],mine=[];
