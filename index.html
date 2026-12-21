@@ -182,7 +182,15 @@ footer{text-align:center;padding:30px 20px 40px;font-family:Caveat,cursive;font-
 <script>
 {
 // Если рядом есть сервер (/api) — записи сохраняются и уходят боту. Если нет — запись через кнопку Telegram.
+// Адрес Google Таблицы (Apps Script). Пока пусто — запись через кнопку Telegram.
+const GAS="https://script.google.com/macros/s/AKfycbyYBr6I9kai7V_szLLpoZ9-xG5NTeYWEECHvB9WUotdV4XweC9spem03JXnhpHAieLv/exec";
 const API="";let SERVER=false;
+async function api(kind,data){
+ if(GAS){const r=kind==="slots"?await fetch(GAS+"?a=slots&t="+Date.now()):await fetch(GAS,{method:"POST",headers:{"content-type":"text/plain;charset=utf-8"},body:JSON.stringify({a:kind,...data})});const j=await r.json();return{ok:!j.error,j}}
+ const r=kind==="slots"?await fetch(API+"/api/slots",{cache:"no-store"}):await fetch(API+"/api/book",{method:kind==="book"?"POST":"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
+ if(!(r.headers.get("content-type")||"").includes("json"))return{ok:false,j:{}};
+ const j=await r.json().catch(()=>({}));return{ok:r.ok,j};
+}
 const TG="ValeryAre";
 const DR=[
  ["Глинтвейн","Горячая ягодная смесь, апельсин, корица, гвоздика — греем медленно",""],
@@ -223,12 +231,12 @@ document.addEventListener("click",e=>{
  if(b.dataset.k){day=b.dataset.k;start=null;draw()}
  else if(b.dataset.n){dur=+b.dataset.n;draw()}
  else if(b.dataset.s){start=+b.dataset.s;draw()}
- else if(b.dataset.del){const x=mine.find(y=>y.id===b.dataset.del);if(!x)return;b.disabled=true;fetch(API+"/api/book",{method:"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify(x)}).then(r=>{if(!r.ok)throw 0;mine=mine.filter(y=>y.id!==x.id);save();load()}).catch(()=>{b.disabled=false;$("msg").textContent="Не получилось отменить"})}
+ else if(b.dataset.del){const x=mine.find(y=>y.id===b.dataset.del);if(!x)return;b.disabled=true;api("cancel",x).then(r=>{if(!r.ok)throw 0;mine=mine.filter(y=>y.id!==x.id);save();load()}).catch(()=>{b.disabled=false;$("msg").textContent="Не получилось отменить"})}
 });
 function link(){$("go").classList.toggle("off",start===null||!$("nm").value.trim())}
 function save(){try{localStorage.setItem("usiki-mine",JSON.stringify(mine))}catch(e){}}
 async function load(){
- try{const r=await fetch(API+"/api/slots",{cache:"no-store"});if(!r.ok)throw 0;books=(await r.json()).map(v=>({id:String(v.id),day:String(v.day),start:+v.start,dur:Math.min(3,Math.max(1,+v.dur||1)),name:String(v.name||"Гость"),guests:String(v.guests||""),drink:String(v.drink||"")}));$("state").textContent="Зачёркнутые часы уже заняты.";draw()}
+ try{const r=await api("slots");if(!r.ok)throw 0;books=r.j.map(v=>({id:String(v.id),day:String(v.day),start:+v.start,dur:Math.min(3,Math.max(1,+v.dur||1)),name:String(v.name||"Гость"),guests:String(v.guests||""),drink:String(v.drink||"")}));$("state").textContent="Зачёркнутые часы уже заняты.";draw()}
  catch(e){$("state").textContent="Не удалось загрузить расписание — обновите страницу."}
 }
 $("form").addEventListener("input",link);
@@ -244,8 +252,7 @@ $("form").addEventListener("submit",async e=>{
  }
  const g=$("go");g.disabled=true;g.textContent="Записываю…";
  try{
-  const r=await fetch(API+"/api/book",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({day,start,dur,name:nm.slice(0,40),guests:$("gs").value,drink:$("dr").value})});
-  const j=await r.json().catch(()=>({}));
+  const r=await api("book",{day,start,dur,name:nm.slice(0,40),guests:$("gs").value,drink:$("dr").value}),j=r.j;
   if(!r.ok){m.className="msg err";m.textContent=j.error||"Не получилось записаться, попробуйте ещё раз";await load();return}
   mine.push({id:j.id,token:j.token});save();
   const dd=days.find(x=>x.k===day).d;
@@ -253,7 +260,7 @@ $("form").addEventListener("submit",async e=>{
  }catch(err){m.className="msg err";m.textContent="Нет связи, попробуйте ещё раз"}
  finally{g.disabled=false;g.textContent="Записаться";link()}
 });
-draw();fetch(API+"/api/slots",{cache:"no-store"}).then(r=>r.ok&&(r.headers.get("content-type")||"").includes("json")?r.json():Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent="После выбора откроется Telegram с готовым сообщением."})
+draw();api("slots").then(r=>r.ok?r:Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent="После выбора откроется Telegram с готовым сообщением."})
 // ♪ Танец Феи Драже (Чайковский) — запись Kevin MacLeod, CC BY
 const MUS=(()=>{
  const au=new Audio("sugarplum.mp3");au.loop=true;au.volume=.6;au.preload="none";
