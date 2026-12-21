@@ -2,8 +2,9 @@
 // Расширения → Apps Script → вставить этот код → Развернуть → Новое развертывание → Веб-приложение,
 // «Выполнять от имени: меня», «Доступ: все».
 const SHEET = "Записи", FIRST = "2026-12-24", LAST = "2027-01-06", OPEN = 10, CLOSE = 18;
-// Необязательно: бот Telegram. Впишите токен от @BotFather и свой chat id (от @userinfobot).
-const TG_TOKEN = "", TG_CHAT = "";
+// Telegram: токен бота хранится в «Свойствах скрипта» (Настройки проекта → Свойства скрипта → TG_TOKEN).
+// Получатели — все, кто нажал Start в боте (список виден на листе «Telegram»).
+const PROPS = PropertiesService.getScriptProperties();
 
 function sheet_() {
   const ss = SpreadsheetApp.getActive();
@@ -33,10 +34,54 @@ function nice_(day) {
   const wd = ["вс","пн","вт","ср","чт","пт","сб"][new Date(y, m - 1, d).getDay()];
   return d + " " + ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"][m - 1] + ", " + wd;
 }
+function tg_(method, payload) {
+  const token = PROPS.getProperty("TG_TOKEN");
+  if (!token) return null;
+  const r = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/" + method,
+    { method: "post", contentType: "application/json", payload: JSON.stringify(payload || {}), muteHttpExceptions: true });
+  try { return JSON.parse(r.getContentText()); } catch (e) { return null; }
+}
+// Собирает тех, кто нажал Start в боте, и записывает на лист «Telegram»
+function chats_() {
+  const ss = SpreadsheetApp.getActive();
+  let s = ss.getSheetByName("Telegram");
+  if (!s) { s = ss.insertSheet("Telegram"); s.appendRow(["chat id", "Имя в Telegram", "Получает сводки (да/нет)"]); s.setFrozenRows(1); }
+  const rows = s.getDataRange().getValues().slice(1);
+  const known = rows.map(r => String(r[0]));
+  const up = tg_("getUpdates", { allowed_updates: ["message"] });
+  if (up && up.ok) up.result.forEach(u => {
+    const ch = u.message && u.message.chat;
+    if (ch && ch.type === "private" && known.indexOf(String(ch.id)) < 0) {
+      known.push(String(ch.id));
+      s.appendRow([String(ch.id), [ch.first_name, ch.last_name, ch.username ? "@" + ch.username : ""].filter(Boolean).join(" "), "да"]);
+      tg_("sendMessage", { chat_id: ch.id, text: "Привет! Теперь сюда будут приходить записи в Бар Усиков 🥂" });
+    }
+  });
+  return s.getDataRange().getValues().slice(1).filter(r => String(r[2]).toLowerCase().indexOf("да") === 0).map(r => String(r[0]));
+}
 function tell_(text) {
-  if (!TG_TOKEN || !TG_CHAT) return;
-  try { UrlFetchApp.fetch("https://api.telegram.org/bot" + TG_TOKEN + "/sendMessage",
-    { method: "post", contentType: "application/json", payload: JSON.stringify({ chat_id: TG_CHAT, text }), muteHttpExceptions: true }); } catch (e) {}
+  try { chats_().forEach(id => tg_("sendMessage", { chat_id: id, text })); } catch (e) {}
+}
+// Сводка: кто придёт сегодня, завтра и дальше
+function digest() {
+  const tz = Session.getScriptTimeZone();
+  const today = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd");
+  const tom = Utilities.formatDate(new Date(Date.now() + 864e5), tz, "yyyy-MM-dd");
+  const list = all_().filter(x => x.day >= today).sort((a, b) => (a.day + String(a.start).padStart(2, "0")).localeCompare(b.day + String(b.start).padStart(2, "0")));
+  const line = x => "• " + x.start + ":00–" + (x.start + x.dur) + ":00 — " + x.name + ", " + x.guests + " чел., " + x.drink;
+  const part = (title, arr) => title + "\n" + (arr.length ? arr.map(line).join("\n") : "— пока никого");
+  let msg = "🥂 Бар Усиков — сводка\n\n" + part("📅 Сегодня, " + nice_(today) + ":", list.filter(x => x.day === today));
+  if (tom <= LAST) msg += "\n\n" + part("📅 Завтра, " + nice_(tom) + ":", list.filter(x => x.day === tom));
+  const later = list.filter(x => x.day > tom);
+  if (later.length) msg += "\n\n🗓 Дальше:\n" + later.map(x => nice_(x.day) + " " + line(x).slice(2)).join("\n");
+  msg += "\n\nВсего впереди записей: " + list.length;
+  tell_(msg);
+}
+// Запустить один раз: сводка каждый день в 9:00 и 19:00
+function setup() {
+  ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === "digest").forEach(t => ScriptApp.deleteTrigger(t));
+  [9, 19].forEach(h => ScriptApp.newTrigger("digest").timeBased().everyDays(1).atHour(h).nearMinute(0).create());
+  chats_();
 }
 const clean_ = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n);
 
