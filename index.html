@@ -26,8 +26,10 @@ button{cursor:pointer}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></svg>
 
 <style>
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:36px 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:64px 40px}
 .hero h1{font-size:clamp(64px,11vw,120px);transform:rotate(-2deg)}
+.hero .kicker{font-family:Caveat,cursive;font-size:clamp(24px,3.4vw,32px);color:var(--pink);margin:6px 0 0 8px}
+.lang{position:absolute;top:14px;right:16px;z-index:5;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:Caveat,cursive;font-size:24px;cursor:pointer}
 .hero .dates{font-family:Caveat,cursive;font-size:clamp(28px,4vw,38px);color:var(--yel);margin:4px 0 14px 8px}
 .hero p{font-size:19px;max-width:30em}
 .hero a.go{display:inline-block;margin:18px 14px 0 0;color:var(--ink);text-decoration:none;font-family:Caveat,cursive;font-size:30px;font-weight:700;padding:4px 18px;border:2px solid var(--ink);border-radius:14px 22px 16px 24px}
@@ -38,12 +40,14 @@ button{cursor:pointer}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:380px}}
 </style>
 <header class="hero" style="position:relative;overflow:hidden">
+  <button type="button" id="lang" class="lang">Español</button>
   <div class="wrap">
     <div class="chalk">
-      <h1>Бар Усиков</h1>
+      <h1 data-i18n="title">Бар Усиков</h1>
+      <div class="kicker" data-i18n="kicker">Open door bar · домашний бар на новогодние каникулы</div>
       <div class="dates">24.12 — 06.01 · 10:00–18:00</div>
-      <p>Домашний бар на новогодние каникулы. Глинтвейн, London Fog, сливочное пиво и наша ёлочка из веток. Выберите день и время — и приходите.</p>
-      <a class="go" href="#book">Записаться →</a><a class="go" href="#menu">Меню</a>
+      <p data-i18n="intro">На новогодние каникулы мы открываем двери для всех наших друзей, приятелей и знакомых! Приглашаем вас выбрать день, время и слот, когда вы придёте к нам отведать наших напитков.</p>
+      <a class="go" href="#book" data-i18n="btnBook">Записаться →</a><a class="go" href="#menu" data-i18n="btnMenu">Меню</a>
     </div>
     <svg viewBox="0 0 400 520" role="img" aria-label="Наша ёлочка из веток со звездой, шарами и щелкунчиком">
       <g stroke-linecap="round">
@@ -77,34 +81,6 @@ button{cursor:pointer}
   </div>
 </header>
 
-<style>
-#menu{padding-block:40px}
-#menu .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:18px}
-@media(max-width:800px){#menu .two{grid-template-columns:1fr}}
-.drinks{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
-.drink{break-inside:avoid;padding:8px 0 10px;border-bottom:1.5px dashed var(--line)}
-.drink b{font-family:Caveat,cursive;font-size:30px;line-height:1.1;display:block;color:var(--ink)}
-.drink:nth-child(3n+1) b{color:var(--pink)}.drink:nth-child(3n+2) b{color:var(--yel)}
-.drink span{color:var(--mute);font-size:16px}
-.tag{color:var(--mint)!important;font-size:15px!important}
-.note{color:var(--mute);font-size:14px;margin-top:10px}
-.whisky{font-family:Caveat,cursive;font-size:30px;color:var(--yel);margin:18px 0 0}
-.polaroid{background:#f6f2ea;padding:12px 12px 4px;transform:rotate(3deg);box-shadow:0 10px 30px #0006;max-width:340px;justify-self:center}
-.polaroid img{display:block;width:100%;height:auto}
-.polaroid figcaption{font-family:Caveat,cursive;color:#2e3c38;font-size:28px;text-align:center}
-.tape{display:block;width:90px;height:24px;background:#f4dc8c99;margin:-24px auto 6px;transform:rotate(-4deg)}
-</style>
-<section id="menu" class="wrap">
-  <h2 class="chalk">Что наливаем</h2>
-  <div class="two">
-    <div>
-      <ul class="drinks chalk" id="drinks"></ul>
-      <p class="whisky chalk">🥃 В любой напиток по желанию можем бахнуть виски.</p>
-      
-    </div>
-    <figure class="polaroid" style="margin:0"><span class="tape"></span><img src="family.jpg" alt="Семья Усиков у ёлки" width="560" height="582"><figcaption>это мы — Усики</figcaption></figure>
-  </div>
-</section>
 
 <style>
 #book{background:var(--bg2);padding-block:44px;border-block:2px dashed var(--line)}
@@ -137,28 +113,57 @@ button{cursor:pointer}
 </style>
 <section id="book">
   <div class="wrap">
-    <h2 class="chalk">Записаться в гости</h2>
-    <p style="opacity:.9;margin:8px 0 0">Принимаем с 10:00 до 18:00. Можно прийти на 1, 2 или 3 часа.</p>
+    <h2 class="chalk" data-i18n="bookH">Записаться в гости</h2>
+    <p style="opacity:.9;margin:8px 0 0" data-i18n="bookP">Принимаем с 10:00 до 18:00. Можно прийти на 1, 2 или 3 часа.</p>
     <div class="grid">
       <div>
         <div class="days" id="days" role="tablist" aria-label="День"></div>
         <div class="durs" id="durs" aria-label="Сколько часов"></div>
         <div class="hours" id="hours"></div>
-        <p class="state" id="state">Загружаю расписание…</p>
+        <p class="state" id="state" data-i18n="loading">Загружаю расписание…</p>
       </div>
       <form class="panel" id="form">
-        <h3>Ваша запись</h3>
+        <h3 data-i18n="formH">Ваша запись</h3>
         <div class="sum" id="sum">Выберите день и время</div>
-        <label for="nm">Как вас зовут *</label>
+        <label for="nm" data-i18n="nameL">Как вас зовут *</label>
         <input id="nm" name="nm" required maxlength="40" autocomplete="name">
-        <label for="gs">Сколько человек</label>
+        <label for="gs" data-i18n="guestsL">Сколько человек</label>
         <select id="gs" name="gs"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
-        <label for="dr">Что будете пить первым</label>
+        <label for="dr" data-i18n="drinkL">Что будете пить первым</label>
         <select id="dr" name="dr"></select>
-        <button class="cta off" id="go">Записаться</button>
+        <button class="cta off" id="go" data-i18n="go">Записаться</button>
         <div class="msg" id="msg" role="status"></div>
       </form>
     </div>
+  </div>
+</section>
+
+<style>
+#menu{padding-block:40px}
+#menu .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:start;margin-top:18px}
+@media(max-width:800px){#menu .two{grid-template-columns:1fr}}
+.drinks{list-style:none;margin:0;padding:0;columns:2 260px;column-gap:28px}
+.drink{break-inside:avoid;padding:8px 0 10px;border-bottom:1.5px dashed var(--line)}
+.drink b{font-family:Caveat,cursive;font-size:30px;line-height:1.1;display:block;color:var(--ink)}
+.drink:nth-child(3n+1) b{color:var(--pink)}.drink:nth-child(3n+2) b{color:var(--yel)}
+.drink span{color:var(--mute);font-size:16px}
+.tag{color:var(--mint)!important;font-size:15px!important}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+.whisky{font-family:Caveat,cursive;font-size:30px;color:var(--yel);margin:18px 0 0}
+.polaroid{background:#f6f2ea;padding:12px 12px 4px;transform:rotate(3deg);box-shadow:0 10px 30px #0006;max-width:340px;justify-self:center}
+.polaroid img{display:block;width:100%;height:auto}
+.polaroid figcaption{font-family:Caveat,cursive;color:#2e3c38;font-size:28px;text-align:center}
+.tape{display:block;width:90px;height:24px;background:#f4dc8c99;margin:-24px auto 6px;transform:rotate(-4deg)}
+</style>
+<section id="menu" class="wrap">
+  <h2 class="chalk" data-i18n="menuH">Что наливаем</h2>
+  <div class="two">
+    <div>
+      <ul class="drinks chalk" id="drinks"></ul>
+      <p class="whisky chalk" data-i18n="whisky">🥃 В любой напиток по желанию можем бахнуть виски.</p>
+      
+    </div>
+    <figure class="polaroid" style="margin:0"><span class="tape"></span><img src="family.jpg" alt="Семья Усиков у ёлки" width="560" height="582"><figcaption data-i18n="caption">это мы — Усики</figcaption></figure>
   </div>
 </section>
 
@@ -173,11 +178,11 @@ button{cursor:pointer}
 footer{text-align:center;padding:30px 20px 40px;font-family:Caveat,cursive;font-size:34px;color:var(--pink)}
 </style>
 <section id="list" class="wrap">
-  <h2 class="chalk">Кто уже придёт</h2>
+  <h2 class="chalk" data-i18n="listH">Кто уже придёт</h2>
   <div class="rows" id="rows"></div>
 </section>
-<button type="button" id="mus" class="mus" aria-pressed="false">♪ Музыка</button>
-<footer class="chalk">С Новым 2027 годом! Ваши Усики<small style="display:block;font-family:Neucha,sans-serif;font-size:13px;color:var(--mute);margin-top:8px">Музыка: П. И. Чайковский, «Танец Феи Драже», исп. Kevin MacLeod (incompetech.com), лицензия CC BY</small></footer>
+<button type="button" id="mus" class="mus" aria-pressed="false" data-i18n="musOn">♪ Музыка</button>
+<footer class="chalk"><span data-i18n="footer">С Новым 2027 годом! Ваши Усики</span><small data-i18n="credit" style="display:block;font-family:Neucha,sans-serif;font-size:13px;color:var(--mute);margin-top:8px">Музыка: П. И. Чайковский, «Танец Феи Драже», исп. Kevin MacLeod (incompetech.com), лицензия CC BY</small></footer>
 
 <script>
 {
@@ -192,21 +197,63 @@ async function api(kind,data){
  const j=await r.json().catch(()=>({}));return{ok:r.ok,j};
 }
 const TG="ValeryAre";
-const DR=[
- ["Глинтвейн","Горячая ягодная смесь, апельсин, корица, гвоздика — греем медленно",""],
- ["London Fog","Наш рецепт из книги: чай Эрл Грей с бергамотом, ванильный сироп и шапка взбитого горячего молока",""],
- ["Сливочное пиво","Как в «Гарри Поттере»: тёплое, ирисочно-сливочное, со взбитыми сливками сверху",""],
- ["Имбирный чай","Свежий имбирь, лимон и мёд — греет с первого глотка",""],
- ["Ройбуш","Южноафриканский травяной чай без кофеина, мягкий, с карамельной ноткой",""],
- ["Кофе","Любой: чёрный или латте. С домашним сиропом или без — лавандовый, апельсиновый, мятный",""]];
+const I18N={
+ru:{title:"Бар Усиков",kicker:"Open door bar · домашний бар на новогодние каникулы",
+intro:"На новогодние каникулы мы открываем двери для всех наших друзей, приятелей и знакомых! Приглашаем вас выбрать день, время и слот, когда вы придёте к нам отведать наших напитков.",
+btnBook:"Записаться →",btnMenu:"Меню",menuH:"Что наливаем",whisky:"🥃 В любой напиток по желанию можем бахнуть виски.",caption:"это мы — Усики",
+bookH:"Записаться в гости",bookP:"Принимаем с 10:00 до 18:00. Можно прийти на 1, 2 или 3 часа.",loading:"Загружаю расписание…",formH:"Ваша запись",
+nameL:"Как вас зовут *",guestsL:"Сколько человек",drinkL:"Что будете пить первым",go:"Записаться",listH:"Кто уже придёт",footer:"С Новым 2027 годом! Ваши Усики",
+credit:"Музыка: П. И. Чайковский, «Танец Феи Драже», исп. Kevin MacLeod (incompetech.com), лицензия CC BY",
+other:"Español",full:"занято",free:n=>n+" ч своб.",hrs:n=>n+" "+(n===1?"час":"часа"),until:"до",noSlots:"Нет мест",pick:"выберите время",ppl:"чел.",
+cancel:"Отменить",empty:"Пока никто не записался — будьте первыми!",cancelFail:"Не получилось отменить",busyNote:"Зачёркнутые часы уже заняты.",
+loadFail:"Не удалось загрузить расписание — обновите страницу.",needName:"Напишите, пожалуйста, имя",needTime:"Выберите свободное время",
+tgSent:(d,h)=>`Отправьте сообщение в Telegram — и ждём вас ${d} в ${h}:00!`,saving:"Записываю…",bookFail:"Не получилось записаться, попробуйте ещё раз",
+taken:"Это время только что заняли — выберите другое",done:(d,h)=>`Готово! Ждём вас ${d} в ${h}:00 🥂`,noNet:"Нет связи, попробуйте ещё раз",
+tgState:"После выбора откроется Telegram с готовым сообщением.",musOn:"♪ Музыка",musOff:"♪ Пауза",guest:"Гость",later:"Решу на месте",
+WD:["вс","пн","вт","ср","чт","пт","сб"],MON:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],
+coffee:["Кофе чёрный","Латте","Латте с лавандовым сиропом","Латте с апельсиновым сиропом","Латте с мятным сиропом"],
+DR:[["Глинтвейн","Горячая ягодная смесь, апельсин, корица, гвоздика — греем медленно"],
+["London Fog","Наш рецепт из книги: чай Эрл Грей с бергамотом, ванильный сироп и шапка взбитого горячего молока"],
+["Сливочное пиво","Как в «Гарри Поттере»: тёплое, ирисочно-сливочное, со взбитыми сливками сверху"],
+["Имбирный чай","Свежий имбирь, лимон и мёд — греет с первого глотка"],
+["Ройбуш","Южноафриканский травяной чай без кофеина, мягкий, с карамельной ноткой"],
+["Кофе","Любой: чёрный или латте. С домашним сиропом или без — лавандовый, апельсиновый, мятный"]]},
+es:{title:"Bar de los Usiki",kicker:"Open door bar · bar casero en las fiestas de Navidad",
+intro:"¡En estas fiestas abrimos las puertas de casa a todos nuestros amigos y conocidos! Os invitamos a elegir el día, la hora y la franja en la que vendréis a probar nuestras bebidas.",
+btnBook:"Reservar →",btnMenu:"La carta",menuH:"Qué servimos",whisky:"🥃 A cualquier bebida le echamos un chorrito de whisky, si te apetece.",caption:"somos los Usiki",
+bookH:"Reserva tu visita",bookP:"Abrimos de 10:00 a 18:00. Puedes venir 1, 2 o 3 horas.",loading:"Cargando horario…",formH:"Tu reserva",
+nameL:"¿Cómo te llamas? *",guestsL:"¿Cuántas personas?",drinkL:"¿Qué tomarás primero?",go:"Reservar",listH:"Quién viene ya",footer:"¡Feliz 2027! Los Usiki",
+credit:"Música: P. I. Chaikovski, «Danza del Hada de Azúcar», interpretada por Kevin MacLeod (incompetech.com), licencia CC BY",
+other:"Русский",full:"completo",free:n=>n+" h libres",hrs:n=>n+" "+(n===1?"hora":"horas"),until:"hasta",noSlots:"No hay huecos",pick:"elige la hora",ppl:"pers.",
+cancel:"Cancelar",empty:"Todavía no hay nadie: ¡sé el primero!",cancelFail:"No se pudo cancelar",busyNote:"Las horas tachadas ya están ocupadas.",
+loadFail:"No se pudo cargar el horario: recarga la página.",needName:"Escribe tu nombre, por favor",needTime:"Elige una hora libre",
+tgSent:(d,h)=>`Envía el mensaje en Telegram y te esperamos el ${d} a las ${h}:00`,saving:"Reservando…",bookFail:"No se pudo reservar, inténtalo de nuevo",
+taken:"Esa hora se acaba de ocupar, elige otra",done:(d,h)=>`¡Listo! Te esperamos el ${d} a las ${h}:00 🥂`,noNet:"Sin conexión, inténtalo de nuevo",
+tgState:"Al reservar se abrirá Telegram con un mensaje listo.",musOn:"♪ Música",musOff:"♪ Pausa",guest:"Invitado",later:"Decido allí",
+WD:["dom","lun","mar","mié","jue","vie","sáb"],MON:["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],
+coffee:["Café solo","Latte","Latte con sirope de lavanda","Latte con sirope de naranja","Latte con sirope de menta"],
+DR:[["Glühwein","Mezcla caliente de frutos rojos, naranja, canela y clavo, a fuego lento"],
+["London Fog","Nuestra receta del libro: té Earl Grey con bergamota, sirope de vainilla y espuma de leche caliente"],
+["Cerveza de mantequilla","Como en «Harry Potter»: caliente, cremosa, con sabor a toffee y nata montada encima"],
+["Té de jengibre","Jengibre fresco, limón y miel: calienta desde el primer sorbo"],
+["Rooibos","Té de hierbas sudafricano sin cafeína, suave, con un toque de caramelo"],
+["Café","El que quieras: solo o latte. Con sirope casero o sin él: lavanda, naranja o menta"]]}};
+let LANG="ru";try{LANG=localStorage.getItem("usiki-lang")||((navigator.language||"").startsWith("es")?"es":"ru")}catch(e){}
+const L=k=>I18N[LANG][k];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=i=>document.getElementById(i);
-$("drinks").innerHTML=DR.map(d=>`<li class="drink"><b>${d[0]}</b><span>${d[1]}</span>${d[2]?` · <span class="tag">${d[2]}</span>`:""}</li>`).join("");
-$("dr").innerHTML=DR.map(d=>d[0]==="Кофе"?["Кофе чёрный","Латте","Латте с лавандовым сиропом","Латте с апельсиновым сиропом","Латте с мятным сиропом"].map(x=>`<option>${x}</option>`).join(""):`<option>${esc(d[0])}</option>`).join("")+"<option>Решу на месте</option>";
-
-const OPEN=10,CLOSE=18,WD=["вс","пн","вт","ср","чт","пт","сб"],MON=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
+function applyLang(){
+ document.documentElement.lang=LANG;document.title=L("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>{const v=L(e.dataset.i18n);if(typeof v==="string")e.textContent=v});
+ $("lang").textContent=L("other");
+ $("drinks").innerHTML=L("DR").map(d=>`<li class="drink"><b>${d[0]}</b><span>${d[1]}</span></li>`).join("");
+ const keep=$("dr").selectedIndex;
+ $("dr").innerHTML=L("DR").map((d,i)=>i===5?L("coffee").map(x=>`<option>${x}</option>`).join(""):`<option>${esc(d[0])}</option>`).join("")+`<option>${L("later")}</option>`;
+ if(keep>0)$("dr").selectedIndex=keep;
+}
+const OPEN=10,CLOSE=18;
 const days=[];for(let i=0;i<14;i++){const d=new Date(2026,11,24+i);days.push({k:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`,d})}
-const fmt=d=>`${d.getDate()} ${MON[d.getMonth()]}, ${WD[d.getDay()]}`;
+const fmt=d=>`${d.getDate()} ${L("MON")[d.getMonth()]}, ${L("WD")[d.getDay()]}`;
 const t=new Date(),tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
 let day=(days.find(x=>x.k>=tk)||days[0]).k,dur=2,start=null,books=[],mine=[];
 try{mine=JSON.parse(localStorage.getItem("usiki-mine")||"[]").filter(x=>x&&x.id)}catch(e){}
@@ -215,61 +262,63 @@ function busy(k,h){return books.some(b=>b.day===k&&h>=b.start&&h<b.start+b.dur)}
 function free(k,s,n){if(s+n>CLOSE)return false;for(let h=s;h<s+n;h++)if(busy(k,h))return false;return true}
 
 function draw(){
- $("days").innerHTML=days.map(x=>{const n=books.filter(b=>b.day===x.k).reduce((a,b)=>a+b.dur,0);return `<button type="button" class="day${x.k===day?" on":""}${x.k.endsWith("12-31")||x.k.endsWith("01-01")?" ny":""}" data-k="${x.k}" aria-selected="${x.k===day}"><small>${WD[x.d.getDay()]}</small><b>${x.d.getDate()}</b><small>${MON[x.d.getMonth()]}</small><small>${n>=CLOSE-OPEN?"занято":(CLOSE-OPEN-n)+" ч своб."}</small></button>`}).join("");
- $("durs").innerHTML=[1,2,3].map(n=>`<button type="button" class="dur${n===dur?" on":""}" data-n="${n}">${n} ${n===1?"час":"часа"}</button>`).join("");
- let h="";for(let s=OPEN;s<CLOSE;s++){if(s+dur>CLOSE)break;const ok=free(day,s,dur);h+=`<button type="button" class="hour${!ok?" busy":""}${start===s?" pick":""}" data-s="${s}" ${ok?"":"disabled"}>${s}:00<small>до ${s+dur}:00</small></button>`}
- $("hours").innerHTML=h||"<p>Нет мест</p>";
+ $("days").innerHTML=days.map(x=>{const n=books.filter(b=>b.day===x.k).reduce((a,b)=>a+b.dur,0);return `<button type="button" class="day${x.k===day?" on":""}${x.k.endsWith("12-31")||x.k.endsWith("01-01")?" ny":""}" data-k="${x.k}" aria-selected="${x.k===day}"><small>${L("WD")[x.d.getDay()]}</small><b>${x.d.getDate()}</b><small>${L("MON")[x.d.getMonth()]}</small><small>${n>=CLOSE-OPEN?L("full"):L("free")(CLOSE-OPEN-n)}</small></button>`}).join("");
+ $("durs").innerHTML=[1,2,3].map(n=>`<button type="button" class="dur${n===dur?" on":""}" data-n="${n}">${L("hrs")(n)}</button>`).join("");
+ let h="";for(let s=OPEN;s<CLOSE;s++){if(s+dur>CLOSE)break;const ok=free(day,s,dur);h+=`<button type="button" class="hour${!ok?" busy":""}${start===s?" pick":""}" data-s="${s}" ${ok?"":"disabled"}>${s}:00<small>${L("until")} ${s+dur}:00</small></button>`}
+ $("hours").innerHTML=h||`<p>${L("noSlots")}</p>`;
  if(start!==null&&!free(day,start,dur))start=null;
  const dd=days.find(x=>x.k===day).d;
- $("sum").textContent=start===null?`${fmt(dd)} — выберите время`:`${fmt(dd)}, ${start}:00–${start+dur}:00`;
+ $("sum").textContent=start===null?`${fmt(dd)} — ${L("pick")}`:`${fmt(dd)}, ${start}:00–${start+dur}:00`;
  link();
  const list=[...books].sort((a,b)=>(a.day+String(a.start).padStart(2,"0")).localeCompare(b.day+String(b.start).padStart(2,"0")));
- $("rows").innerHTML=list.length?list.map(b=>{const x=days.find(y=>y.k===b.day);return `<div class="row"><span class="d">${x?esc(fmt(x.d)):esc(b.day)}</span><span class="t">${b.start}:00–${b.start+b.dur}:00</span><span class="who">${esc(b.name)} · ${esc(b.guests)} чел. · ${esc(b.drink)}</span>${mine.some(x=>x.id===b.id)?`<button type="button" data-del="${esc(b.id)}">Отменить</button>`:"<span></span>"}</div>`}).join(""):'<p style="color:var(--mute)">Пока никто не записался — будьте первыми!</p>';
+ $("rows").innerHTML=list.length?list.map(b=>{const x=days.find(y=>y.k===b.day);return `<div class="row"><span class="d">${x?esc(fmt(x.d)):esc(b.day)}</span><span class="t">${b.start}:00–${b.start+b.dur}:00</span><span class="who">${esc(b.name)} · ${esc(b.guests)} ${L("ppl")} · ${esc(b.drink)}</span>${mine.some(x=>x.id===b.id)?`<button type="button" data-del="${esc(b.id)}">${L("cancel")}</button>`:"<span></span>"}</div>`}).join(""):`<p style="color:var(--mute)">${L("empty")}</p>`;
 }
 document.addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.k){day=b.dataset.k;start=null;draw()}
  else if(b.dataset.n){dur=+b.dataset.n;draw()}
  else if(b.dataset.s){start=+b.dataset.s;draw()}
- else if(b.dataset.del){const x=mine.find(y=>y.id===b.dataset.del);if(!x)return;b.disabled=true;api("cancel",x).then(r=>{if(!r.ok)throw 0;mine=mine.filter(y=>y.id!==x.id);save();load()}).catch(()=>{b.disabled=false;$("msg").textContent="Не получилось отменить"})}
+ else if(b.dataset.del){const x=mine.find(y=>y.id===b.dataset.del);if(!x)return;b.disabled=true;api("cancel",x).then(r=>{if(!r.ok)throw 0;mine=mine.filter(y=>y.id!==x.id);save();load()}).catch(()=>{b.disabled=false;$("msg").textContent=L("cancelFail")})}
 });
 function link(){$("go").classList.toggle("off",start===null||!$("nm").value.trim())}
 function save(){try{localStorage.setItem("usiki-mine",JSON.stringify(mine))}catch(e){}}
 async function load(){
- try{const r=await api("slots");if(!r.ok)throw 0;books=r.j.map(v=>({id:String(v.id),day:String(v.day),start:+v.start,dur:Math.min(3,Math.max(1,+v.dur||1)),name:String(v.name||"Гость"),guests:String(v.guests||""),drink:String(v.drink||"")}));$("state").textContent="Зачёркнутые часы уже заняты.";draw()}
- catch(e){$("state").textContent="Не удалось загрузить расписание — обновите страницу."}
+ try{const r=await api("slots");if(!r.ok)throw 0;books=r.j.map(v=>({id:String(v.id),day:String(v.day),start:+v.start,dur:Math.min(3,Math.max(1,+v.dur||1)),name:String(v.name||L("guest")),guests:String(v.guests||""),drink:String(v.drink||"")}));$("state").textContent=L("busyNote");draw()}
+ catch(e){$("state").textContent=L("loadFail")}
 }
 $("form").addEventListener("input",link);
 $("form").addEventListener("submit",async e=>{
  e.preventDefault();const m=$("msg"),nm=$("nm").value.trim();
- if(!nm){m.className="msg err";m.textContent="Напишите, пожалуйста, имя";$("nm").focus();return}
- if(start===null||!free(day,start,dur)){m.className="msg err";m.textContent="Выберите свободное время";draw();return}
+ if(!nm){m.className="msg err";m.textContent=L("needName");$("nm").focus();return}
+ if(start===null||!free(day,start,dur)){m.className="msg err";m.textContent=L("needTime");draw();return}
  const dd0=days.find(x=>x.k===day).d;
  if(!SERVER){
   const txt=`Привет! Хочу в Бар Усиков 🥂\n📅 ${fmt(dd0)}, ${start}:00–${start+dur}:00\n👤 ${nm.slice(0,40)}, ${$("gs").value} чел.\n☕ Первым: ${$("dr").value}`;
   const a=document.createElement("a");a.href=`https://t.me/${TG}?text=${encodeURIComponent(txt)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
-  m.className="msg ok";m.textContent=`Отправьте сообщение в Telegram — и ждём вас ${fmt(dd0)} в ${start}:00!`;start=null;draw();return;
+  m.className="msg ok";m.textContent=L("tgSent")(fmt(dd0),start);start=null;draw();return;
  }
- const g=$("go");g.disabled=true;g.textContent="Записываю…";
+ const g=$("go");g.disabled=true;g.textContent=L("saving");
  try{
   const r=await api("book",{day,start,dur,name:nm.slice(0,40),guests:$("gs").value,drink:$("dr").value}),j=r.j;
-  if(!r.ok){m.className="msg err";m.textContent=j.error||"Не получилось записаться, попробуйте ещё раз";await load();return}
+  if(!r.ok){m.className="msg err";m.textContent=LANG==="ru"?(j.error||L("bookFail")):(String(j.error||"").includes("заняли")?L("taken"):L("bookFail"));await load();return}
   mine.push({id:j.id,token:j.token});save();
   const dd=days.find(x=>x.k===day).d;
-  m.className="msg ok";m.textContent=`Готово! Ждём вас ${fmt(dd)} в ${start}:00 🥂`;start=null;$("nm").value="";await load();
- }catch(err){m.className="msg err";m.textContent="Нет связи, попробуйте ещё раз"}
- finally{g.disabled=false;g.textContent="Записаться";link()}
+  m.className="msg ok";m.textContent=L("done")(fmt(dd),start);start=null;$("nm").value="";await load();
+ }catch(err){m.className="msg err";m.textContent=L("noNet")}
+ finally{g.disabled=false;g.textContent=L("go");link()}
 });
-draw();api("slots").then(r=>r.ok?r:Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent="После выбора откроется Telegram с готовым сообщением."})
+applyLang();draw();
+$("lang").addEventListener("click",e=>{e.stopPropagation();LANG=LANG==="ru"?"es":"ru";try{localStorage.setItem("usiki-lang",LANG)}catch(x){}applyLang();draw();$("state").textContent=SERVER?L("busyNote"):L("tgState");$("mus").textContent=MUS.on?L("musOff"):L("musOn")});
+api("slots").then(r=>r.ok?r:Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent=L("tgState")})
 // ♪ Танец Феи Драже (Чайковский) — запись Kevin MacLeod, CC BY
 const MUS=(()=>{
  const au=new Audio("sugarplum.mp3");au.loop=true;au.volume=.6;au.preload="none";
- function ui(){const b=document.getElementById("mus");if(b){b.textContent=au.paused?"♪ Музыка":"♪ Пауза";b.setAttribute("aria-pressed",!au.paused)}}
+ function ui(){const b=document.getElementById("mus");if(b){b.textContent=au.paused?L("musOn"):L("musOff");b.setAttribute("aria-pressed",!au.paused)}}
  au.addEventListener("play",ui);au.addEventListener("pause",ui);
  return{start(){au.play().catch(()=>{})},toggle(){au.paused?au.play().catch(()=>{}):au.pause()},get on(){return !au.paused}};
 })();
 document.getElementById("mus").addEventListener("click",e=>{e.stopPropagation();MUS.toggle()});
-let musFirst=true;document.addEventListener("click",e=>{if(musFirst){musFirst=false;if(!MUS.on&&!e.target.closest("#mus"))MUS.start()}},true);
+let musFirst=true;document.addEventListener("click",e=>{if(musFirst){musFirst=false;if(!MUS.on&&!e.target.closest("#mus,#lang"))MUS.start()}},true);
 for(let i=0;i<18;i++){const f=document.createElement("span");f.className="flake";f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.top="-20px";f.style.animationDuration=8+Math.random()*10+"s";f.style.animationDelay=-Math.random()*15+"s";document.querySelector(".hero").appendChild(f)}
 }
 </script>
