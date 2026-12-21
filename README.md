@@ -4,28 +4,21 @@
 
 ## Как это устроено
 
-- `index.html`, `family.jpg`: сам сайт, его показывает GitHub Pages.
-- `worker/worker.js`: сервер для бота на Cloudflare Workers (бесплатно). Он хранит записи и присылает их в Telegram.
+- `index.html`, `family.jpg`, `sugarplum.mp3`: сам сайт.
+- `functions/api/`: сервер. Он сохраняет записи, показывает занятые часы и присылает каждую запись боту в Telegram. Работает на Cloudflare Pages.
 
-Пока в `index.html` строка `const API=""` пустая, запись идёт через кнопку, которая открывает Telegram с готовым сообщением для @ValeryAre.
+Сайт сам понимает, где он открыт:
+- **на GitHub Pages** (без сервера) запись идёт через кнопку, которая открывает Telegram с готовым сообщением, и ничего не сохраняется;
+- **на Cloudflare Pages** записи сохраняются, видны всем гостям и приходят от бота.
 
-## Включить GitHub Pages
+## Запуск на Cloudflare Pages (адрес usik-bar.pages.dev)
 
-Settings → Pages → Source: **Deploy from a branch**, ветка `main`, папка `/ (root)`. Через минуту сайт появится по адресу https://cdv6mkd2n9-dotcom.github.io/usik-bar/.
+1. **Бот.** В Telegram откройте @BotFather → `/newbot`, сохраните токен. Откройте своего бота и нажмите **Start**. Свой chat id узнайте у @userinfobot.
+2. **dash.cloudflare.com** → Storage & Databases → **KV** → Create: `usiki-bookings`.
+3. **Workers & Pages → Create → Pages → Connect to Git** → GitHub → репозиторий `usik-bar`.
+   Project name: `usik-bar`. Framework: None. Build command: пусто. Output directory: `/`. **Save and Deploy**.
+4. В проекте: **Settings → Variables and Secrets**: `BOT_TOKEN` (Secret) и `CHAT_ID`.
+   **Settings → Bindings → KV namespace**: имя `BOOKINGS`, namespace `usiki-bookings`.
+5. **Deployments → Retry deployment.**
 
-## Включить бота (сервер)
-
-1. В Telegram откройте **@BotFather** → `/newbot`. Сохраните токен. Откройте своего бота и нажмите **Start**.
-2. Узнайте свой chat id у **@userinfobot**.
-3. На **dash.cloudflare.com**:
-   - Storage & Databases → KV → Create: `usiki-bookings`.
-   - Workers & Pages → Create → Worker. Вставьте код из `worker/worker.js` → Deploy.
-   - В воркере: Settings → Variables and Secrets: `BOT_TOKEN` (Secret), `CHAT_ID`, `SITE` = `https://cdv6mkd2n9-dotcom.github.io`.
-   - Settings → Bindings → KV namespace: имя `BOOKINGS`, namespace `usiki-bookings`.
-4. Скопируйте адрес воркера (вида `https://usiki.<имя>.workers.dev`) и впишите его в `index.html`: `const API="https://usiki.<имя>.workers.dev";`
-
-После этого записи приходят от бота сами, а занятые часы видят все гости.
-
-## Свой домен
-
-Купите домен (например `usiki.bar`, если свободен) и укажите его в Settings → Pages → Custom domain. Потом поменяйте `SITE` в воркере на этот адрес.
+Сайт будет работать по адресу **https://usik-bar.pages.dev**. Каждое изменение в репозитории автоматически попадает на сайт.

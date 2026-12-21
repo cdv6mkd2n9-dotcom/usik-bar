@@ -181,8 +181,8 @@ footer{text-align:center;padding:30px 20px 40px;font-family:Caveat,cursive;font-
 
 <script>
 {
-// Адрес сервера бота (Cloudflare Worker). Пока пусто — запись идёт через кнопку Telegram.
-const API="";
+// Если рядом есть сервер (/api) — записи сохраняются и уходят боту. Если нет — запись через кнопку Telegram.
+const API="";let SERVER=false;
 const TG="ValeryAre";
 const DR=[
  ["Глинтвейн","Горячая ягодная смесь, апельсин, корица, гвоздика — греем медленно",""],
@@ -237,7 +237,7 @@ $("form").addEventListener("submit",async e=>{
  if(!nm){m.className="msg err";m.textContent="Напишите, пожалуйста, имя";$("nm").focus();return}
  if(start===null||!free(day,start,dur)){m.className="msg err";m.textContent="Выберите свободное время";draw();return}
  const dd0=days.find(x=>x.k===day).d;
- if(!API){
+ if(!SERVER){
   const txt=`Привет! Хочу в Бар Усиков 🥂\n📅 ${fmt(dd0)}, ${start}:00–${start+dur}:00\n👤 ${nm.slice(0,40)}, ${$("gs").value} чел.\n☕ Первым: ${$("dr").value}`;
   const a=document.createElement("a");a.href=`https://t.me/${TG}?text=${encodeURIComponent(txt)}`;a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
   m.className="msg ok";m.textContent=`Отправьте сообщение в Telegram — и ждём вас ${fmt(dd0)} в ${start}:00!`;start=null;draw();return;
@@ -253,7 +253,7 @@ $("form").addEventListener("submit",async e=>{
  }catch(err){m.className="msg err";m.textContent="Нет связи, попробуйте ещё раз"}
  finally{g.disabled=false;g.textContent="Записаться";link()}
 });
-draw();if(API){load();setInterval(load,60000)}else{$("state").textContent="После выбора откроется Telegram с готовым сообщением."}
+draw();fetch(API+"/api/slots",{cache:"no-store"}).then(r=>r.ok&&(r.headers.get("content-type")||"").includes("json")?r.json():Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent="После выбора откроется Telegram с готовым сообщением."})
 // ♪ Танец Феи Драже (Чайковский) — запись Kevin MacLeod, CC BY
 const MUS=(()=>{
  const au=new Audio("sugarplum.mp3");au.loop=true;au.volume=.6;au.preload="none";
