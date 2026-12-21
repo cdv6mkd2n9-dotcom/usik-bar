@@ -11,7 +11,7 @@
 
 ## Включить GitHub Pages
 
-Settings → Pages → Source: **Deploy from a branch**, ветка `main`, папка `/ (root)`. Через минуту сайт появится по адресу https://cdv6mkd2n9-dotcom.github.io/usik.bar/.
+Settings → Pages → Source: **Deploy from a branch**, ветка `main`, папка `/ (root)`. Через минуту сайт появится по адресу https://cdv6mkd2n9-dotcom.github.io/usik-bar/.
 
 ## Включить бота (сервер)
 
