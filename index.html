@@ -169,12 +169,14 @@ button{cursor:pointer}
 .row .d{font-family:Caveat,cursive;font-size:24px}.row .t{color:var(--yel);font-family:Caveat,cursive;font-size:24px}
 .row button{min-height:40px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:0 12px}
 @media(max-width:600px){.row{grid-template-columns:1fr auto}.row .who{grid-column:1/-1}}
+.mus{position:fixed;right:16px;bottom:16px;z-index:9;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--yel);background:var(--bg2);color:var(--yel);font-family:Caveat,cursive;font-size:24px;box-shadow:0 6px 20px #0007}
 footer{text-align:center;padding:30px 20px 40px;font-family:Caveat,cursive;font-size:34px;color:var(--pink)}
 </style>
 <section id="list" class="wrap">
   <h2 class="chalk">Кто уже придёт</h2>
   <div class="rows" id="rows"></div>
 </section>
+<button type="button" id="mus" class="mus" aria-pressed="false">♪ Музыка</button>
 <footer class="chalk">С Новым 2027 годом! Ваши Усики</footer>
 
 <script>
@@ -252,6 +254,23 @@ $("form").addEventListener("submit",async e=>{
  finally{g.disabled=false;g.textContent="Записаться";link()}
 });
 draw();if(API){load();setInterval(load,60000)}else{$("state").textContent="После выбора откроется Telegram с готовым сообщением."}
+// ♪ Танец Феи Драже (Чайковский, 1892) — играет сам сайт, звук синтезируется
+const MUS=(()=>{
+ const N={B3:246.94,C4:261.63,"C#4":277.18,D4:293.66,"D#4":311.13,E4:329.63,"F#4":369.99,G4:392,"A#4":466.16,B4:493.88,E2:82.41,B2:123.47,G2:98,A2:110,"F#2":92.5};
+ const mel=["B4","G4","B4","A#4","F#4","G4","E4",0,"E4","E4","E4","D#4","D4","D4","D4","C#4","C4","C4","C4","B3","C4","C#4","D4","D#4","B4","G4","B4","A#4","F#4","G4","E4",0,"E4","B3","E4",0,0,0,0,0];
+ const bass=["E2","B2","E2","B2","E2","B2","E2","B2","E2","B2","E2","B2","G2","B2","G2","B2","A2","E2","A2","E2","F#2","B2","F#2","B2","E2","B2","E2","B2","E2","B2","E2","B2","E2","B2","E2","B2","E2","B2","E2","B2"];
+ let ctx=null,on=false,step=0,next=0,tm=null,out;
+ const T=0.38;
+ function bell(f,t,v){const o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o2.type="sine";o.frequency.value=f*2;o2.frequency.value=f*8;const g2=ctx.createGain();g2.gain.value=.18;o2.connect(g2).connect(g);o.connect(g).connect(out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.start(t);o2.start(t);o.stop(t+1.3);o2.stop(t+1.3)}
+ function pluck(f,t){const o=ctx.createOscillator(),g=ctx.createGain();o.type="triangle";o.frequency.value=f;o.connect(g).connect(out);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.35)}
+ function tick(){while(next<ctx.currentTime+.3){const i=step%mel.length;if(mel[i])bell(N[mel[i]],next,.22);pluck(N[bass[i]],next);next+=T;step++}}
+ function start(){try{if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=.5;out.connect(ctx.destination)}ctx.resume();next=ctx.currentTime+.1;on=true;tm=setInterval(tick,80);ui()}catch(e){}}
+ function stop(){on=false;clearInterval(tm);try{ctx&&ctx.suspend()}catch(e){}ui()}
+ function ui(){const b=document.getElementById("mus");if(b){b.textContent=on?"♪ Пауза":"♪ Музыка";b.setAttribute("aria-pressed",on)}}
+ return{toggle(){on?stop():start()},start,get on(){return on}};
+})();
+document.getElementById("mus").addEventListener("click",e=>{e.stopPropagation();MUS.toggle()});
+let musFirst=true;document.addEventListener("click",e=>{if(musFirst){musFirst=false;if(!MUS.on&&!e.target.closest("#mus"))MUS.start()}},true);
 for(let i=0;i<18;i++){const f=document.createElement("span");f.className="flake";f.textContent="❄";f.style.left=Math.random()*100+"%";f.style.top="-20px";f.style.animationDuration=8+Math.random()*10+"s";f.style.animationDelay=-Math.random()*15+"s";document.querySelector(".hero").appendChild(f)}
 }
 </script>
