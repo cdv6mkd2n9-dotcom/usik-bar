@@ -189,7 +189,7 @@ footer{text-align:center;padding:30px 20px 40px;font-family:Caveat,cursive;font-
 // Если рядом есть сервер (/api) — записи сохраняются и уходят боту. Если нет — запись через кнопку Telegram.
 // Адрес Google Таблицы (Apps Script). Пока пусто — запись через кнопку Telegram.
 const GAS="https://script.google.com/macros/s/AKfycbyYBr6I9kai7V_szLLpoZ9-xG5NTeYWEECHvB9WUotdV4XweC9spem03JXnhpHAieLv/exec";
-const API="";let SERVER=false;
+const API="";let SERVER=!!GAS;
 async function api(kind,data){
  if(GAS){const r=kind==="slots"?await fetch(GAS+"?a=slots&t="+Date.now()):await fetch(GAS,{method:"POST",headers:{"content-type":"text/plain;charset=utf-8"},body:JSON.stringify({a:kind,...data})});const j=await r.json();return{ok:!j.error,j}}
  const r=kind==="slots"?await fetch(API+"/api/slots",{cache:"no-store"}):await fetch(API+"/api/book",{method:kind==="book"?"POST":"DELETE",headers:{"content-type":"application/json"},body:JSON.stringify(data)});
@@ -309,7 +309,7 @@ $("form").addEventListener("submit",async e=>{
 });
 applyLang();draw();
 $("lang").addEventListener("click",e=>{e.stopPropagation();LANG=LANG==="ru"?"es":"ru";try{localStorage.setItem("usiki-lang",LANG)}catch(x){}applyLang();draw();$("state").textContent=SERVER?L("busyNote"):L("tgState");$("mus").textContent=MUS.on?L("musOff"):L("musOn")});
-api("slots").then(r=>r.ok?r:Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent=L("tgState")})
+api("slots").then(r=>r.ok?r:Promise.reject()).then(()=>{SERVER=true;load();setInterval(load,60000)}).catch(()=>{$("state").textContent=GAS?L("loadFail"):L("tgState")})
 // ♪ Танец Феи Драже (Чайковский) — запись Kevin MacLeod, CC BY
 const MUS=(()=>{
  const au=new Audio("sugarplum.mp3");au.loop=true;au.volume=.6;au.preload="none";
