@@ -30,6 +30,7 @@ button{cursor:pointer}
 .hero h1{font-size:clamp(64px,11vw,120px);transform:rotate(-2deg)}
 .hero .kicker{font-family:Caveat,cursive;font-size:clamp(24px,3.4vw,32px);color:var(--pink);margin:6px 0 0 8px}
 .lang{position:absolute;top:14px;right:16px;z-index:5;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font-family:Caveat,cursive;font-size:24px;cursor:pointer}
+.hero .pin{display:inline-block;margin:0 0 6px 8px;color:var(--ink);text-decoration:none;font-size:17px;border-bottom:1.5px dashed var(--line)}
 .hero .dates{font-family:Caveat,cursive;font-size:clamp(28px,4vw,38px);color:var(--yel);margin:4px 0 14px 8px}
 .hero p{font-size:19px;max-width:30em}
 .hero a.go{display:inline-block;margin:18px 14px 0 0;color:var(--ink);text-decoration:none;font-family:Caveat,cursive;font-size:30px;font-weight:700;padding:4px 18px;border:2px solid var(--ink);border-radius:14px 22px 16px 24px}
@@ -46,6 +47,7 @@ button{cursor:pointer}
       <h1 data-i18n="title">Бар Усиков</h1>
       <div class="kicker" data-i18n="kicker">Open door bar · домашний бар на новогодние каникулы</div>
       <div class="dates">24.12 — 06.01 · 10:00–18:00</div>
+      <a class="pin" href="#where">📍 Calle de Bélgica, 16 · Valencia</a>
       <p data-i18n="intro">На новогодние каникулы мы открываем двери для всех наших друзей, приятелей и знакомых! Приглашаем вас выбрать день, время и слот, когда вы придёте к нам отведать наших напитков.</p>
       <a class="go" href="#book" data-i18n="btnBook">Записаться →</a><a class="go" href="#menu" data-i18n="btnMenu">Меню</a>
     </div>
@@ -168,6 +170,28 @@ button{cursor:pointer}
 </section>
 
 <style>
+#where{padding-block:44px;background:var(--bg2);border-block:2px dashed var(--line)}
+#where .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center;margin-top:18px}
+@media(max-width:800px){#where .two{grid-template-columns:1fr}}
+.addr{font-family:Caveat,cursive;font-size:clamp(34px,5vw,44px);line-height:1.1;color:var(--yel);display:flex;gap:12px;align-items:center}
+.addr svg{flex:none;width:44px;height:56px}
+.maplink{display:inline-block;margin-top:18px;color:var(--ink);text-decoration:none;font-family:Caveat,cursive;font-size:28px;font-weight:700;padding:6px 20px;border:2px solid var(--ink);border-radius:14px 22px 16px 24px}
+.map{width:100%;height:320px;border:0;border-radius:12px;filter:saturate(.8);box-shadow:0 10px 30px #0006}
+</style>
+<section id="where">
+  <div class="wrap">
+    <h2 class="chalk" data-i18n="whereH">Где мы</h2>
+    <div class="two">
+      <div>
+        <div class="addr chalk"><svg viewBox="0 0 44 56" aria-hidden="true"><path d="M22 54C22 54 4 32 4 20a18 18 0 0 1 36 0c0 12-18 34-18 34z" fill="#d8283a" stroke="#f3f0e6" stroke-width="2"/><circle cx="22" cy="20" r="7" fill="#f3f0e6"/></svg><span>Calle de Bélgica, 16<br>Valencia</span></div>
+        <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%20de%20B%C3%A9lgica%2C%2016%2C%20Valencia%2C%20Espa%C3%B1a" target="_blank" rel="noopener" data-i18n="mapBtn">Открыть в Google Картах →</a>
+      </div>
+      <iframe class="map" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Calle%20de%20B%C3%A9lgica%2C%2016%2C%20Valencia%2C%20Espa%C3%B1a&amp;z=16&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
 #list{padding-block:44px}
 .rows{margin-top:16px;display:grid;gap:4px}
 .row{display:grid;grid-template-columns:130px 120px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 4px;border-bottom:1.5px dashed var(--line)}
@@ -200,7 +224,7 @@ const TG="ValeryAre";
 const I18N={
 ru:{title:"Бар Усиков",kicker:"Open door bar · домашний бар на новогодние каникулы",
 intro:"На новогодние каникулы мы открываем двери для всех наших друзей, приятелей и знакомых! Приглашаем вас выбрать день, время и слот, когда вы придёте к нам отведать наших напитков.",
-btnBook:"Записаться →",btnMenu:"Меню",menuH:"Что наливаем",whisky:"🥃 В любой напиток по желанию можем бахнуть виски.",caption:"это мы — Усики",
+btnBook:"Записаться →",btnMenu:"Меню",menuH:"Что наливаем",whereH:"Где мы",mapBtn:"Открыть в Google Картах →",whisky:"🥃 В любой напиток по желанию можем бахнуть виски.",caption:"это мы — Усики",
 bookH:"Записаться в гости",bookP:"Принимаем с 10:00 до 18:00. Можно прийти на 1, 2 или 3 часа.",loading:"Загружаю расписание…",formH:"Ваша запись",
 nameL:"Как вас зовут *",guestsL:"Сколько человек",drinkL:"Что будете пить первым",go:"Записаться",listH:"Кто уже придёт",footer:"С Новым 2027 годом! Ваши Усики",
 credit:"Музыка: П. И. Чайковский, «Танец Феи Драже», исп. Kevin MacLeod (incompetech.com), лицензия CC BY",
@@ -220,7 +244,7 @@ DR:[["Глинтвейн","Горячая ягодная смесь, апель�
 ["Кофе","Любой: чёрный или латте. С домашним сиропом или без — лавандовый, апельсиновый, мятный"]]},
 es:{title:"Bar de los Usiki",kicker:"Open door bar · bar casero en las fiestas de Navidad",
 intro:"¡En estas fiestas abrimos las puertas de casa a todos nuestros amigos y conocidos! Os invitamos a elegir el día, la hora y la franja en la que vendréis a probar nuestras bebidas.",
-btnBook:"Reservar →",btnMenu:"La carta",menuH:"Qué servimos",whisky:"🥃 A cualquier bebida le echamos un chorrito de whisky, si te apetece.",caption:"somos los Usiki",
+btnBook:"Reservar →",btnMenu:"La carta",menuH:"Qué servimos",whereH:"Dónde estamos",mapBtn:"Abrir en Google Maps →",whisky:"🥃 A cualquier bebida le echamos un chorrito de whisky, si te apetece.",caption:"somos los Usiki",
 bookH:"Reserva tu visita",bookP:"Abrimos de 10:00 a 18:00. Puedes venir 1, 2 o 3 horas.",loading:"Cargando horario…",formH:"Tu reserva",
 nameL:"¿Cómo te llamas? *",guestsL:"¿Cuántas personas?",drinkL:"¿Qué tomarás primero?",go:"Reservar",listH:"Quién viene ya",footer:"¡Feliz 2027! Los Usiki",
 credit:"Música: P. I. Chaikovski, «Danza del Hada de Azúcar», interpretada por Kevin MacLeod (incompetech.com), licencia CC BY",
